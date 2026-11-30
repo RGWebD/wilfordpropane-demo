@@ -68,7 +68,7 @@ def btn_call(cls='',label=None): return f'<a class="btn {cls}" href="{TEL}">{I["
 def btn_req(cls='ghost',label='Request a delivery'): return f'<a class="btn {cls}" href="contact.html#request">{I["truck"]}<span class="lbl">{label}</span></a>'
 STATUS='<span class="status" data-status><i></i><span>Mon–Fri 8 AM – 5 PM</span></span>'
 FROM='<span class="chip-src">From their site</span>'
-NAV=[('propane.html','Propane Service'),('showroom.html','Showroom'),('about.html','Our Family'),('faq.html','FAQ'),('contact.html','Contact')]
+NAV=[('propane.html','Services'),('products.html','Products'),('showroom.html','Showroom'),('about.html','Our Family'),('faq.html','FAQ'),('contact.html','Contact')]
 NAVM=[('index.html','Home')]+NAV
 def flame(tip=False): return f'<span class="fl{" tip" if tip else ""}" aria-hidden="true"></span>'
 def header(cur):
@@ -110,6 +110,20 @@ def gauge(v,lab,src,suf='',f=.86,frm=0):
 # ---------- JSON-LD ----------
 OPEN_LD=[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"}]
 DESC="Family-owned propane company in Orange Park, FL since 1957: residential and commercial propane delivery (will-call and keep-full), 24-hour emergency on-call service for customers, a qualified in-house service department, a showroom with live-burn fireplace displays and a full-service cylinder filling and repair station."
+def offer_catalog():
+    def svc(n): return {"@type":"Offer","itemOffered":{"@type":"Service","name":n}}
+    def prod(n,b=None,d=None):
+        p={"@type":"Product","name":n}
+        if b: p["brand"]={"@type":"Brand","name":b}
+        if d: p["description"]=d
+        return {"@type":"Offer","itemOffered":p}
+    S=["Residential propane delivery (will-call or automatically scheduled, monitored routes)","Commercial propane delivery (scheduled route)","24-hour emergency on-call service (all customers, commercial and residential)","Propane tank rental or purchase, buried or above ground","Tank upkeep, repairs and replacement for rental customers","In-house gas appliance service department","New construction propane piping and tank set, working with builders","Switching help: contacting your current propane company and cancelling service","Portable tank filling by weight, on site, while you wait","RV and commercial vehicle filling","Cylinder recertification (all sizes), valve replacement and cylinder repairs","Custom hose assemblies"]
+    return {"@type":"OfferCatalog","name":"Propane services and products","itemListElement":[
+     {"@type":"OfferCatalog","name":"Propane services","itemListElement":[svc(n) for n in S]},
+     {"@type":"OfferCatalog","name":"Appliances","itemListElement":[prod("Tankless water heaters","Rinnai",RINNAI_CLAIM),prod("Standard propane water heaters"),prod("Propane stoves"),prod("Propane clothes dryers"),prod("Back-up power generators")]},
+     {"@type":"OfferCatalog","name":"Fireplaces","itemListElement":[prod("Direct-vent gas fireplace inserts"),prod("Gas fireplaces","White Mountain Hearth"),prod("Propane fireplaces","Breckenridge"),prod("Gas stoves with ceramic fiber log sets","White Mountain Hearth"),prod("Propane log sets","White Mountain Hearth"),prod("Fire glass burners")]},
+     {"@type":"OfferCatalog","name":"Grills and smokers","itemListElement":[prod("Big Green Egg","Big Green Egg",BGE_CLAIM),prod("Traeger wood pellet grills (Lil Tex to built-in models)","Traeger"),prod("Traeger Commercial Grills","Traeger"),prod("Grills","Broilmaster"),prod("Grills","Blaze")]},
+     {"@type":"OfferCatalog","name":"Outdoors","itemListElement":[prod("Outdoor kitchens (with Creative Design Space)"),prod("Gas chiminea, cast aluminum, 27,000 to 32,000 BTU/LP"),prod("Pool and spa heaters"),prod("Grill and BBQ accessories")]}]}
 def biz():
     return {"@context":"https://schema.org","@type":["Store","LocalBusiness"],"@id":BASE+"#business","name":NAME,"alternateName":"WPG","description":DESC,"slogan":TAGLINE,
       "url":BASE,"telephone":"+1-904-264-2311","image":[BASE+"assets/img/storefront-1600.webp",BASE+"assets/og-image.jpg"],"logo":BASE+"assets/favicon-512.png",
@@ -122,7 +136,7 @@ def biz():
       "award":"2019 Best of Clay (Clay Today)",
       "brand":[{"@type":"Brand","name":b} for b in ["Rinnai","Big Green Egg","Traeger","Broilmaster","Blaze","White Mountain Hearth","Breckenridge"]],
       "knowsAbout":["Propane delivery","Propane tank rental","Cylinder recertification","Tankless water heaters","Gas fireplaces","Gas appliance service"],
-      "hasOfferCatalog":{"@type":"OfferCatalog","name":"Propane services and products","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":s}} for s in ["Residential propane delivery (will-call or keep-full)","Commercial propane delivery (scheduled route)","24-hour emergency on-call service","Propane tank rental or purchase, buried or above ground","Gas appliance service department","New construction propane piping and tank set","Portable cylinder, RV and commercial vehicle filling","Cylinder recertification, valve replacement and repairs","Custom hose assemblies","Rinnai tankless water heaters","Gas fireplaces, inserts and log sets","Big Green Egg, Traeger, Broilmaster and Blaze grills"]]}}
+      "hasOfferCatalog":offer_catalog()}
 def reviews_ld(): return {"@context":"https://schema.org","@type":"Store","@id":BASE+"#business","name":NAME,"review":[{"@type":"Review","author":{"@type":"Person","name":n},"reviewBody":t,"publisher":{"@type":"Organization","name":"Google"}} for n,t in REV]}
 def crumbs_ld(name,f): return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE},{"@type":"ListItem","position":2,"name":name,"item":BASE+f}]}
 def faq_ld(items): return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in items]}
@@ -165,7 +179,7 @@ home=f'''<div class="veil" aria-hidden="true"><div class="pv"><span class="spark
 <div class="pillars stagger">
 <a class="pc" href="propane.html" data-tilt><div class="ph">{pic("truck",sizes="(max-width:980px) 92vw, 400px")}</div><div class="bd"><span class="ic">{I["truck"]}</span><h3>Propane delivery</h3><p>Homes and businesses, on your schedule or on ours.</p><ul><li>{I["check"]}Will-call or keep-full service</li><li>{I["check"]}Rent or own, buried or above ground</li><li>{I["check"]}24-hour emergency on-call service</li></ul><span class="tlink">Propane service {I["arrow"]}</span></div></a>
 <a class="pc" href="showroom.html" data-tilt><div class="ph">{pic("logs",sizes="(max-width:980px) 92vw, 400px")}</div><div class="bd"><span class="ic">{I["fire"]}</span><h3>Showroom &amp; hearth</h3><p>See the flames before you choose a fireplace.</p><ul><li>{I["check"]}Live-burn fireplace displays</li><li>{I["check"]}Rinnai tankless water heaters</li><li>{I["check"]}Stoves, dryers, generators &amp; more</li></ul><span class="tlink">Visit the showroom {I["arrow"]}</span></div></a>
-<a class="pc" href="showroom.html#grills" data-tilt><div class="ph white">{pic("bge-family",sizes="(max-width:980px) 92vw, 400px",big=1600,small=800)}</div><div class="bd"><span class="ic">{I["grill"]}</span><h3>Grills &amp; fill station</h3><p>Cookers for every backyard, and tanks filled by weight.</p><ul><li>{I["check"]}Big Green Egg, Traeger, Broilmaster</li><li>{I["check"]}Cylinder fills, recerts &amp; repairs</li><li>{I["check"]}Custom hose assemblies</li></ul><span class="tlink">Grills &amp; fills {I["arrow"]}</span></div></a>
+<a class="pc" href="products.html#grills" data-tilt><div class="ph white">{pic("bge-family",sizes="(max-width:980px) 92vw, 400px",big=1600,small=800)}</div><div class="bd"><span class="ic">{I["grill"]}</span><h3>Grills &amp; fill station</h3><p>Cookers for every backyard, and tanks filled by weight.</p><ul><li>{I["check"]}Big Green Egg, Traeger, Broilmaster</li><li>{I["check"]}Cylinder fills, recerts &amp; repairs</li><li>{I["check"]}Custom hose assemblies</li></ul><span class="tlink">Grills &amp; fills {I["arrow"]}</span></div></a>
 </div></div></section>
 <section class="sec tight gband"><div class="wrap"><div class="gauges stagger">
 {gauge(1957,"<b>Founded</b> by Ray Wilford in Orange Park","Their site",f=1,frm=1900)}
@@ -197,31 +211,34 @@ USES=[("fire","Space heaters"),("water","Water heaters"),("dryer","Clothes dryer
 uses=''.join(f'<div class="ag"><span class="ic">{I[i]}</span><h3>{t}</h3></div>' for i,t in USES)
 propane=phero(f'<div class="frame">{pic("truck",sizes="(max-width:980px) 92vw, 460px",eager=True)}<span class="tag">{I["truck"]}Will-call or keep-full</span></div>',
  'Residential &amp; commercial','Propane service, <em>done in-house.</em>',
- 'A full-service propane company with over 50 years of serving customers. All services are performed by Qualified Gas Technicians, because the safety of customers and employees is the top priority.','Propane Service')
-propane+=f'''<section class="sec paper"><div class="wrap rows">
-<div class="row"><div><p class="n">01 · Residential</p><h2 class="split-h">Never run out, <em>or order when you need it</em></h2>
+ 'A full-service propane company with over 50 years of serving customers. All services are performed by Qualified Gas Technicians, because the safety of customers and employees is the top priority.','Services')
+SVC_IDX=[("residential","truck","Residential delivery"),("commercial","build","Commercial routes"),("residential","tank","Tank rental or purchase"),("emergency","clock","24-hour emergency service"),("service-dept","wrench","In-house service department"),("new-construction","house","New construction"),("switching","swap","Switching to Wilford"),("uses","flame","Propane for your home"),("portable","cyl","Portable propane fills")]
+svcidx=''.join(f'<a class="ix" href="#{a}"><span class="ic">{I[i]}</span>{t}</a>' for a,i,t in SVC_IDX)
+propane+=f'''<section class="sec tight ixband"><div class="wrap"><p class="kicker">Services at a glance</p><nav class="ixgrid" aria-label="Services on this page">{svcidx}</nav><p class="ixmore">Looking for appliances, fireplaces or grills? <a class="tlink" href="products.html">See all products {I["arrow"]}</a></p></div></section>
+<section class="sec paper"><div class="wrap rows">
+<div class="row" id="residential"><div><p class="n">01 · Residential</p><h2 class="split-h">Never run out, <em>or order when you need it</em></h2>
 <p data-r>Delivery that fits different budgets and preferences. Order gas on a will-call basis when you need it, or get on an automatically scheduled route that Wilford monitors so you never run out.</p>
 <ul class="ticks stagger"><li>{I["check"]}Will-call delivery</li><li>{I["check"]}Keep-full scheduled routes</li><li>{I["check"]}Buried or above-ground tanks</li><li>{I["check"]}Rent or own your tank</li></ul>
 <div class="quote" data-r>Customers who rent their tank have the peace of mind to know Wilford Propane will take care of all upkeep, repairs and even replacement of the tank for the life of their service.<small>From their site</small></div></div>
 <div data-r="right"><div class="tg" style="padding:26px"><svg viewBox="0 0 150 90" aria-hidden="true"><path d="M15 75a60 60 0 0 1 120 0" fill="none" stroke="rgba(121,210,255,.18)" stroke-width="10" stroke-linecap="round"/><path d="M15 75a60 60 0 0 1 120 0" fill="none" stroke="url(#tgg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="160 400"/><defs><linearGradient id="tgg"><stop offset="0" stop-color="#2F7BFF"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient></defs><path d="M75 75L118 48" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="75" cy="75" r="6" fill="#FF7A1A"/></svg><div><span class="tgt">Keep-full service</span><output>Monitored for you</output><p style="margin:0;color:var(--mut);font-size:15px">On an automatic route, Wilford keeps an eye on your tank so you never run out. Prefer to call when you’re low? Will-call works too.</p></div></div></div></div>
-<div class="row flip"><div><p class="n">02 · Commercial</p><h2 class="split-h">Uninterrupted service <em>for your business</em></h2>
+<div class="row flip" id="commercial"><div><p class="n">02 · Commercial</p><h2 class="split-h">Uninterrupted service <em>for your business</em></h2>
 <p data-r>Commercial customers are always put on a scheduled route and given the assurance of uninterrupted service, so the business keeps running smoothly and unaffected by gas interruption.</p>
-<p data-r>Propane’s safe, efficient energy is ideal for a wide range of uses: central or area heat, dryers, cooking, and heating water, pools and hot tubs.</p></div>
+<p data-r>Propane is a clean, efficient, and reliable source of energy to use in your home or business. Its safe, efficient energy is ideal for a wide range of uses: central or area heat, dryers, cooking, and heating water, pools and hot tubs.</p></div>
 <div data-r="left"><div class="strip tall">{pic("tech",sizes="(max-width:980px) 92vw, 560px")}</div><p style="margin-top:12px;font-size:13px;color:var(--pm)">Image from wilfordpropane.net</p></div></div>
 </div></section>
-<section class="sec"><div class="wrap"><div class="emerg" data-r><div class="clock" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(121,210,255,.3)" stroke-width="3"/><circle cx="50" cy="50" r="44" fill="none" stroke="url(#ec)" stroke-width="5" stroke-dasharray="276" stroke-linecap="round"/><defs><linearGradient id="ec"><stop offset="0" stop-color="#2F7BFF"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient></defs><text x="50" y="58" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Fraunces,serif">24</text><g class="hand"><circle cx="50" cy="6" r="4.5" fill="#FFB547"/></g></svg></div>
-<div><p class="kicker" style="margin-bottom:10px">24-hour emergency service</p><h2>On call, day or night</h2><p>“{EMERG}” <span class="chip-src">From their site</span></p></div><div>{btn_call("xl")}</div></div></div></section>
-<section class="sec paper alt"><div class="wrap"><div class="row"><div><p class="n">03 · Service department</p><h2 class="split-h">Any gas appliance. <em>Never subbed out.</em></h2>
+<section class="sec" id="emergency"><div class="wrap"><div class="emerg" data-r><div class="clock" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(121,210,255,.3)" stroke-width="3"/><circle cx="50" cy="50" r="44" fill="none" stroke="url(#ec)" stroke-width="5" stroke-dasharray="276" stroke-linecap="round"/><defs><linearGradient id="ec"><stop offset="0" stop-color="#2F7BFF"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient></defs><text x="50" y="58" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Fraunces,serif">24</text><g class="hand"><circle cx="50" cy="6" r="4.5" fill="#FFB547"/></g></svg></div>
+<div><img class="b24" src="assets/img/badge24-221.webp" width="221" height="221" alt="Wilford Propane 24-Hour Emergency Service badge (from wilfordpropane.net)" loading="lazy"><p class="kicker" style="margin-bottom:10px">24-hour emergency service</p><h2>On call, day or night</h2><p>“{EMERG}” <span class="chip-src">From their site</span></p></div><div>{btn_call("xl")}</div></div></div></section>
+<section class="sec paper alt"><div class="wrap"><div class="row"><div id="service-dept"><p class="n">03 · Service department</p><h2 class="split-h">Any gas appliance. <em>Never subbed out.</em></h2>
 <p data-r>Wilford Propane offers a full service department that stands out: not many companies still perform these services in-house. Their qualified technicians are constantly receiving new training on the ever-changing market of gas appliances.</p>
 <ul class="ticks one stagger"><li>{I["check"]}Can service any gas appliance</li><li>{I["check"]}Work is never subbed out</li><li>{I["check"]}24-hour emergency service department for all customers</li></ul></div>
-<div><p class="n">04 · New construction</p><h2 class="split-h">Building? <em>Plan for gas now.</em></h2>
+<div id="new-construction"><p class="n">04 · New construction</p><h2 class="split-h">Building? <em>Plan for gas now.</em></h2>
 <p data-r>It’s a lot more efficient and cost-effective to have a home piped and prepared for propane while it’s under construction. Wilford works easily with builders: just tell them you want gas, and they take it from there.</p>
 <p data-r>Choose an out-of-sight underground tank or an above-ground tank you can easily landscape around so it’s hardly noticeable.</p></div></div></div></section>
-<section class="sec"><div class="wrap"><div class="shead c"><p class="kicker">Switching to Wilford</p><h2 class="split-h">You’re <em>not stuck</em></h2><p class="lead" data-r>Many propane users assume they must remain with the company that installed their tank. This is not true: propane gas is a public utility, and you can choose the company that’s right for you.</p></div>
+<section class="sec" id="switching"><div class="wrap"><div class="shead c"><p class="kicker">Switching to Wilford</p><h2 class="split-h">You’re <em>not stuck</em></h2><p class="lead" data-r>Many propane users assume they must remain with the company that installed their tank. This is not true: propane gas is a public utility, and you can choose the company that’s right for you.</p><p class="lead" data-r style="margin-top:12px">{SWITCH_TXT}</p></div>
 <div class="steps stagger"><div class="step"><span class="dot">1</span><div><h3>Call the office</h3><p>Reach the Orange Park office at {PHONE}, Monday to Friday, 8 to 5.</p></div></div><div class="step"><span class="dot">2</span><div><h3>They handle the old company</h3><p>Wilford will even contact your current propane company and cancel your existing service.</p></div></div><div class="step"><span class="dot">3</span><div><h3>Start with Wilford</h3><p>Pick will-call or keep-full delivery, and rent or own your tank.</p></div></div></div></div></section>
-<section class="sec paper"><div class="wrap"><div class="shead"><p class="kicker">Power your home with propane</p><h2 class="split-h">Let Wilford get you <em>started</em></h2><p class="lead" data-r>From energy-efficient tankless water heaters to stylish stainless-steel appliances, propane products offer exceptional performance. Wilford can set you up with propane for your:</p></div>
+<section class="sec paper" id="uses"><div class="wrap"><div class="shead"><p class="kicker">Power your home with propane</p><h2 class="split-h">Let Wilford get you <em>started</em></h2><div class="quote" data-r>{ALT_FUEL}<small>From their site</small></div><p class="lead" data-r>Let Wilford Propane get you started with propane for your:</p></div>
 <div class="agrid stagger">{uses}</div>
-<div class="row" style="margin-top:70px"><div><p class="n">Portable propane</p><h2 class="split-h" style="font-size:clamp(28px,3vw,40px)">Full when you pick it up, <em>guaranteed</em></h2><p data-r>Ever bought a 20# tank from an exchange store and wondered if it was even full? Wilford fills all portable tanks by weight, on site, while you wait.</p><a class="tlink" href="showroom.html#fill">About the fill station {I["arrow"]}</a></div>
+<div class="row" style="margin-top:70px" id="portable"><div><p class="n">Portable propane</p><h2 class="split-h" style="font-size:clamp(28px,3vw,40px)">Full when you pick it up, <em>guaranteed</em></h2><p data-r>Ever bought a 20# tank from an exchange store and wondered if it was even full? Wilford Propane Gas guarantees each tank is full when you pick it up: they fill all portable tanks by weight, on site, while you wait, at what their site calls “the best prices in the area.”</p><p data-r>{CAMPING}</p><ul class="ticks stagger"><li>{I["grill"]}Portable grills</li><li>{I["gen"]}Generators</li><li>{I["sun"]}Lanterns</li><li>{I["fire"]}Heaters</li></ul><a class="tlink" href="showroom.html#fill">About the fill station {I["arrow"]}</a></div>
 <div data-r="right"><div class="frame">{pic("storefront",sizes="(max-width:980px) 92vw, 560px")}<span class="tag">{I["cyl"]}Fill station on Kingsley Ave</span></div></div></div></div></section>
 {cta("Ready to switch, <em>or just low?</em>","Call the office or send a delivery request, and the family takes it from there.")}'''
 # ---------- SHOWROOM ----------
@@ -234,6 +251,7 @@ MORE=[("water","Standard water heaters","A 50-gallon propane water heater gives 
  ("fire","Fire pits &amp; chimineas","Like the cast-aluminum grape-leaf chiminea with gas logs, a safety screen and adjustable flame height."),
  ("hose","Accessories","Custom hose assemblies and a full line of accessories.")]
 more=''.join(f'<div class="ag"><span class="ic">{I[i]}</span><h3>{t}</h3><p>{s}</p></div>' for i,t,s in MORE)
+# (products moved to products.html)
 showroom=phero(f'<div class="frame">{pic("storefront",sizes="(max-width:980px) 92vw, 460px",eager=True)}<span class="tag">{I["flame"]}Showroom &amp; fill station</span></div>',
  'Showroom &amp; filling station','Come see <em>the flame.</em>',
  'A beautiful showroom with hands-on demonstrations of all their gas products, plus a full-service filling and repair station at the Orange Park store. Appliances, fireplaces, grills, smokers and fire pits: one source for all your propane needs.','Showroom')
@@ -242,26 +260,64 @@ showroom+=f'''<section class="sec paper" id="fill"><div class="wrap"><div class=
 <ul class="ticks stagger"><li>{I["check"]}Portable cylinders</li><li>{I["check"]}RVs &amp; commercial vehicles</li><li>{I["check"]}Recertification, all sizes</li><li>{I["check"]}Valve replacement &amp; repairs</li><li>{I["check"]}Custom hose assemblies</li><li>{I["check"]}Filled while you wait</li></ul>
 <div class="quote" data-r>Cylinders are required to be recertified 12 years after manufacture date, and Wilford’s offers this service for all size cylinders.<small>From their site</small></div></div>
 <div data-r="right"><div class="tg" style="padding:30px;grid-template-columns:120px 1fr"><svg viewBox="0 0 60 110" aria-hidden="true" style="width:120px"><rect x="18" y="2" width="24" height="12" rx="3" fill="none" stroke="#79D2FF" stroke-width="2.5"/><path d="M10 26a10 10 0 0 1 10-10h20a10 10 0 0 1 10 10v70a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#13265A" stroke="#79D2FF" stroke-width="2.5"/><rect x="12.5" y="40" width="35" height="64" rx="7" fill="url(#cf)"/><defs><linearGradient id="cf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF7A1A"/><stop offset=".6" stop-color="#FFB547"/><stop offset="1" stop-color="#79D2FF"/></linearGradient></defs><path d="M10 36h40M10 96h40" stroke="#79D2FF" stroke-width="2"/></svg><div><span class="tgt">Only pay for what we pump</span><output>By weight, on site</output><p style="margin:0;color:var(--mut);font-size:15px">Their site says Wilford guarantees each tank is full when you pick it up, at the best prices in the area. Call for today’s fill price.</p></div></div></div></div></div></section>
-<section class="sec paper alt" id="water"><div class="wrap"><div class="row flip"><div><p class="n">02 · Tankless water heaters</p><h2 class="split-h">Unlimited hot water, <em>by Rinnai</em></h2>
-<p style="margin-bottom:16px" data-r><span class="chip-src">{RINNAI_CLAIM}</span></p>
-<p data-r>Rinnai tankless water heaters produce an unlimited supply of hot water and only burn gas when hot water is needed. They can go where your existing water heater is, or even be hidden inside the wall. Call the office to meet with their Rinnai certified technicians, who can help you choose the right model.</p>
-<ul class="ticks stagger"><li>{I["check"]}Unlimited hot water</li><li>{I["check"]}Uses up to 40% less energy</li><li>{I["check"]}No standing pilot light</li><li>{I["check"]}Interior or exterior models</li><li>{I["check"]}About the size of a small suitcase</li><li>{I["check"]}{RINNAI_CERT}</li></ul></div>
-<div data-r="left"><div class="prod duo">{pic("rinnai-units",sizes="(max-width:640px) 80vw, 300px",big=1600,small=800)}{pic("rinnai-logo",sizes="(max-width:640px) 80vw, 260px")}</div></div></div></div></section>
-<section class="sec" id="fireplaces"><div class="glow o" style="width:700px;height:700px;right:-240px;top:10%"></div><div class="wrap"><div class="row"><div><p class="n">03 · Fireplaces</p><h2 class="split-h">Real flame, <em>none of the wood</em></h2>
-<p data-r>A direct-vent gas fireplace insert can convert a messy, inefficient wood-burning fireplace into a clean-burning, reliable heat source that also saves energy. Choose your burner from the many burning displays in the store.</p>
-<ul class="ticks stagger"><li>{I["check"]}Vent-free or direct-vent</li><li>{I["check"]}Outdoor models available</li><li>{I["check"]}Consistent, controllable heat</li><li>{I["check"]}Works during power outages</li><li>{I["check"]}White Mountain Hearth stoves &amp; log sets</li><li>{I["check"]}Breckenridge fireplaces</li></ul>
-<p data-r>Or transform the fireplace into a work of art: tempered fire glass poured over a gas burner. Flip a switch and enjoy your new centerpiece.</p></div>
-<div data-r="right"><div class="frame">{pic("logs",alt="A realistic propane log set burning (from wilfordpropane.net)",sizes="(max-width:980px) 92vw, 560px")}<span class="tag">{I["flame"]}See them burning in the store</span></div></div></div></div></section>
-<section class="sec paper" id="grills"><div class="wrap"><div class="row flip"><div><p class="n">04 · Grills &amp; smokers</p><h2 class="split-h">Smoker, grill <em>and oven</em></h2>
-<p style="margin-bottom:16px" data-r><span class="chip-src">{BGE_CLAIM}</span></p>
-<p data-r>Wilford carries several brands of top-of-the-line grills: Big Green Egg, Traeger, Broilmaster and Blaze, to name a few. With years of BBQ experience, the staff can help you find the grill, smoker or combo that’s right for you.</p>
-<ul class="ticks stagger"><li>{I["check"]}Big Green Egg: smoker, grill and oven</li><li>{I["check"]}Traeger wood pellet grills</li><li>{I["check"]}Broilmaster</li><li>{I["check"]}Blaze</li></ul>
-<a class="btn ghost" href="{TEL}">{I["phone"]}<span class="lbl">Ask what’s in stock</span></a></div>
-<div data-r="left"><div class="prod duo" data-tilt>{pic("bge-family",sizes="(max-width:640px) 80vw, 320px",big=1600,small=800)}{pic("grill",sizes="(max-width:640px) 80vw, 260px")}</div></div></div></div></section>
-<section class="sec paper alt"><div class="wrap"><div class="shead"><p class="kicker">More propane appliances</p><h2 class="split-h">Inside, outside, <em>and when the power’s out</em></h2></div>
-<div class="strip" data-r style="margin-bottom:34px">{pic("kitchen",sizes="(max-width:1240px) 96vw, 1240px")}</div>
-<div class="agrid stagger">{more}</div></div></section>
+<section class="sec" id="showroom"><div class="glow o" style="width:700px;height:700px;right:-240px;top:10%"></div><div class="wrap"><div class="row"><div><p class="n">02 · The showroom</p><h2 class="split-h">Hands-on, <em>and burning</em></h2>
+<p data-r>{SHOWROOM_TXT}</p>
+<ul class="ticks one stagger">{"".join(f'<li>{I["check"]}{x}</li>' for x in SHOWROOM_PTS)}</ul>
+<p data-r>{GRILL_TXT}</p>
+<div class="quote" data-r>{SHOP_LOCAL}<small>From their site</small></div></div>
+<div data-r="right"><div class="frame">{pic("logs",alt="A realistic propane log set burning (from wilfordpropane.net)",sizes="(max-width:980px) 92vw, 560px")}<span class="tag">{I["flame"]}Live-burn displays</span></div></div></div></div></section>
+<section class="sec paper alt"><div class="wrap"><div class="shead"><p class="kicker">On the showroom floor</p><h2 class="split-h">Everything they sell, <em>in one place</em></h2><p class="lead" data-r>Every product line from their site, with the details, is on the <a href="products.html">Products page</a>.</p></div>
+<div class="catgrid stagger">
+<a class="cat" href="products.html#appliances"><div class="ph white">{pic("rinnai-units",sizes="(max-width:980px) 46vw, 290px")}</div><div class="bd"><h3>Appliances</h3><p>Rinnai tankless and standard water heaters, stoves, clothes dryers, back-up generators</p><span class="tlink">Appliances {I["arrow"]}</span></div></a>
+<a class="cat" href="products.html#fireplaces"><div class="ph"><span class="fp-ic">{I["flame"]}</span></div><div class="bd"><h3>Fireplaces</h3><p>Direct-vent inserts, White Mountain Hearth, Breckenridge, stoves, log sets, fire glass</p><span class="tlink">Fireplaces {I["arrow"]}</span></div></a>
+<a class="cat" href="products.html#grills"><div class="ph white">{pic("bge-family",sizes="(max-width:980px) 46vw, 290px")}</div><div class="bd"><h3>Grills</h3><p>Big Green Egg, Traeger, Broilmaster, Blaze</p><span class="tlink">Grills {I["arrow"]}</span></div></a>
+<a class="cat" href="products.html#outdoors"><div class="ph">{pic("kitchen",sizes="(max-width:980px) 46vw, 290px")}</div><div class="bd"><h3>Outdoors</h3><p>Outdoor kitchens, fire pits &amp; chimineas, pool &amp; spa heaters</p><span class="tlink">Outdoors {I["arrow"]}</span></div></a>
+</div></div></section>
 {cta("Stop by the <em>showroom</em>","706 Kingsley Ave, Orange Park. Monday to Friday, 8 AM to 5 PM.","See it burning before you buy")}'''
+# ---------- PRODUCTS ----------
+def ext(u,t): return f'<a class="tlink" href="{u}" target="_blank" rel="noopener">{t} {I["ext"]}</a>'
+CATS=[("appliances","water","Appliances"),("fireplaces","flame","Fireplaces"),("grills","grill","Grills"),("outdoors","fire","Outdoors")]
+cats=''.join(f'<a href="#{a}"><span>{I[i]}</span>{t}</a>' for a,i,t in CATS)
+appl=''.join(f'<div class="ag"><span class="ic">{I[i]}</span><h3>{t}</h3><p>{x}</p></div>' for i,t,x in APPL)
+fpc=''.join(f'<div class="pcard"><span class="br">{b}</span><h3>{t}</h3><p>{x}</p></div>' for b,t,x in FP)
+spec=''.join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k,v in CHIMINEA)
+products=phero(f'<div class="board"><div class="bb-main">{pic("grill",alt="A stainless built-in gas grill (from wilfordpropane.net)",sizes="(max-width:980px) 80vw, 380px",eager=True)}</div><div class="bb-logo">{pic("bge-logo",sizes="200px")}</div><ul class="bb-brands">{"".join(f"<li>{b}</li>" for b in ["Rinnai","White Mountain Hearth","Breckenridge","Big Green Egg","Traeger","Broilmaster","Blaze"])}</ul></div>',
+ 'Products','Your one source <em>for propane products.</em>',
+ 'Appliances, fireplaces, grills, smokers and fire pits, in the Orange Park showroom and available for quick ordering. Everything below is from the products page on their site.','Products')
+products+=f'''<nav class="cats" aria-label="Product categories"><div class="wrap">{cats}<a href="showroom.html#fill"><span>{I["cyl"]}</span>Fill station</a></div></nav>
+<section class="sec paper tight"><div class="wrap"><div class="quote" data-r style="max-width:880px">{PROD_INTRO}<small>From their site</small></div></div></section>
+<section class="sec paper alt" id="appliances"><div class="wrap"><div class="shead"><p class="n">01 · Appliances</p><h2 class="split-h">Hot water, cooking, laundry <em>and back-up power</em></h2></div>
+<div class="row flip" id="water"><div><h3 class="ph3">Rinnai Tankless Water Heaters</h3>
+<p style="margin-bottom:16px" data-r><span class="chip-src">{RINNAI_CLAIM}</span></p>
+<p data-r>{RINNAI_TXT}</p>
+<ul class="ticks stagger">{"".join(f'<li>{I["check"]}{x}</li>' for x in RINNAI_PTS)}</ul>
+<p class="lnks">{ext(RINNAI_URL,"Visit Rinnai")}<a class="tlink" href="{TEL}">Meet a Rinnai certified technician {I["arrow"]}</a></p></div>
+<div data-r="left"><div class="prod duo">{pic("rinnai-units",sizes="(max-width:640px) 80vw, 300px")}{pic("rinnai-logo",sizes="(max-width:640px) 80vw, 260px")}</div></div></div>
+<div class="agrid stagger" style="margin-top:60px">{appl}</div></div></section>
+<section class="sec" id="fireplaces"><div class="glow o" style="width:700px;height:700px;right:-240px;top:10%"></div><div class="wrap"><div class="row"><div><p class="n">02 · Fireplaces</p><h2 class="split-h">Real flame, <em>none of the wood</em></h2>
+<p data-r>{FP_INTRO}</p>
+<ul class="ticks stagger">{"".join(f'<li>{I["check"]}{x}</li>' for x in FP_PTS)}</ul>
+<p class="lnks">{ext(WMH_URL,"White Mountain Hearth")}<a class="tlink" href="showroom.html#showroom">See them burning in the showroom {I["arrow"]}</a></p></div>
+<div data-r="right"><div class="frame">{pic("logs",alt="A realistic propane log set burning (from wilfordpropane.net)",sizes="(max-width:980px) 92vw, 560px")}<span class="tag">{I["flame"]}Display models in Orange Park</span></div></div></div>
+<div class="pgrid stagger">{fpc}</div></div></section>
+<section class="sec paper" id="grills"><div class="wrap"><div class="shead"><p class="n">03 · Grills</p><h2 class="split-h">Smokers, grills <em>and BBQ combos</em></h2><p class="lead" data-r>{GRILL_TXT}</p></div>
+<div class="row flip"><div><h3 class="ph3">The Big Green Egg</h3><p style="margin-bottom:16px" data-r><span class="chip-src">{BGE_CLAIM}</span></p>
+<p data-r>{BGE_TXT}</p><ul class="ticks stagger"><li>{I["check"]}Smoker</li><li>{I["check"]}Grill</li><li>{I["check"]}Oven</li><li>{I["check"]}Appetizers to desserts, year round</li></ul>
+<p class="lnks">{ext(BGE_URL,"The Big Green Egg")}</p></div>
+<div data-r="left"><div class="prod">{pic("bge-family",sizes="(max-width:640px) 80vw, 460px")}</div></div></div>
+<div class="row" style="margin-top:70px"><div><h3 class="ph3">Traeger Wood Pellet Grills</h3><p data-r>{TRAEGER_TXT}</p>
+<ul class="lines stagger">{"".join(f'<li>{x}</li>' for x in TRAEGER_LINES)}</ul>
+<div class="quote" data-r>{TRAEGER_COMM}<small>From their site</small></div><p class="lnks">{ext(TRAEGER_URL,"Traeger Wood Pellet Grills")}</p></div>
+<div><div class="pgrid two stagger"><div class="pcard light"><span class="br">Broilmaster</span><h3>Grills</h3><p>One of the top-of-the-line grill brands Wilford carries. Ask the store what’s on the floor.</p></div><div class="pcard light"><span class="br">Blaze</span><h3>Grills</h3><p>Also on their list of top-of-the-line grill brands. Ask the store what’s on the floor.</p></div></div>
+<div class="pcard light" data-r style="margin-top:18px"><span class="br">Ask in the store</span><h3>Grills, smokers &amp; BBQ combos</h3><p>With years of BBQ experience, the staff can help you find the one that’s right for you.</p></div></div></div></div></section>
+<section class="sec paper alt" id="outdoors"><div class="wrap"><div class="shead"><p class="n">04 · Outdoors</p><h2 class="split-h">Kitchens, fire <em>and warm water</em></h2></div><div class="strip" data-r style="margin-bottom:30px">{pic("kitchen",alt="An outdoor kitchen with a built-in grill and a Big Green Egg (from wilfordpropane.net)",sizes="(max-width:1240px) 96vw, 1240px")}</div>
+<div class="ogrid stagger">
+<div class="ag"><span class="ic">{I["grill"]}</span><h3>Outdoor kitchens</h3><p>{KITCHEN_TXT}</p></div>
+<div class="ag spec"><span class="ic">{I["fire"]}</span><h3>Fire pits &amp; chimineas</h3><p>The outdoor chiminea combines a rugged grape-leaf design, a cast aluminum body and a cast iron burner with realistic gas logs.</p><table><caption class="sr">Chiminea details</caption><tbody>{spec}</tbody></table></div>
+<div class="ag"><span class="ic">{I["pool"]}</span><h3>Pool &amp; spa heaters</h3><p>{POOL_TXT}</p></div>
+</div>
+<div class="also" data-r><h3>Also at the store</h3><ul><li>{I["hose"]}Custom hose assemblies</li><li>{I["check"]}Full line of accessories, including BBQ accessories</li><li>{I["cyl"]}Cylinder fills, recertification and repairs: <a href="showroom.html#fill">fill station</a></li></ul></div></div></section>
+{cta("See it burning <em>before you buy</em>","Stop by 706 Kingsley Ave, Orange Park, Monday to Friday, 8 AM to 5 PM, or call to ask about a product.","Showroom &amp; quick ordering")}'''
 # ---------- ABOUT ----------
 rv=''.join(f'<figure class="rv"><span class="gsrc">Google review</span><blockquote>{e(t)}</blockquote><cite>{e(n)}</cite></figure>' for n,t in REV)
 about=phero(f'<div class="frame">{pic("storefront",sizes="(max-width:980px) 92vw, 460px",eager=True)}<span class="tag">{I["pin"]}Orange Park since 1957</span></div>',
@@ -322,8 +378,9 @@ nf=f'''<section class="phero" style="min-height:80vh;display:flex;align-items:ce
 LD0=biz()
 PAGES=[
  ('index.html','Wilford Propane Gas | Family-Owned Propane in Orange Park, FL Since 1957','Family-owned propane company in Orange Park, FL since 1957: residential and commercial delivery, 24-hour emergency service, showroom and cylinder fill station. Serving Jacksonville and North Florida.',home,[LD0,reviews_ld()]),
- ('propane.html','Propane Delivery & Service | Wilford Propane Gas, Orange Park FL','Residential and commercial propane delivery (will-call or keep-full), tank rental or purchase, 24-hour emergency on-call service, an in-house service department and easy switching.',propane,[LD0,crumbs_ld('Propane Service','propane.html')]),
- ('showroom.html','Showroom, Fill Station, Rinnai, Fireplaces & Big Green Egg | Wilford Propane','Live-burn fireplace showroom and full-service cylinder filling and recertification station in Orange Park. Rinnai tankless water heaters, gas fireplaces, Big Green Egg, Traeger, Broilmaster and Blaze grills.',showroom,[LD0,crumbs_ld('Showroom','showroom.html')]),
+ ('propane.html','Propane Services: Delivery, Tanks & Service | Wilford Propane Gas','Residential and commercial propane delivery (will-call or keep-full), tank rental or purchase, 24-hour emergency on-call service, an in-house service department, new construction, portable fills and easy switching.',propane,[LD0,crumbs_ld('Services','propane.html')]),
+ ('products.html','Propane Products: Rinnai, Fireplaces, Big Green Egg & Traeger | Wilford Propane','Rinnai tankless and standard water heaters, propane stoves, dryers and generators, White Mountain Hearth and Breckenridge fireplaces, Big Green Egg, Traeger, Broilmaster and Blaze grills, outdoor kitchens, chimineas and pool heaters.',products,[LD0,crumbs_ld('Products','products.html')]),
+ ('showroom.html','Showroom & Fill Station | Wilford Propane Gas, Orange Park FL','Live-burn fireplace showroom with hands-on demonstrations and a full-service cylinder filling, recertification and repair station at 706 Kingsley Ave, Orange Park.',showroom,[LD0,crumbs_ld('Showroom','showroom.html')]),
  ('about.html','Our Family Since 1957 | Wilford Propane Gas','Founded by Ray Wilford in 1957, carried on by Douglas Wilford and now the third generation. 2019 Best of Clay. Google reviews from Wilford Propane customers.',about,[LD0,reviews_ld(),crumbs_ld('Our Family','about.html')]),
  ('faq.html','Propane FAQ | Wilford Propane Gas, Orange Park FL','Answers about switching propane companies, tank rental, delivery, emergency service, cylinder recertification, new construction and propane basics.',faqp,[LD0,faq_ld(FAQ_BIZ+FAQ_PROPANE),crumbs_ld('FAQ','faq.html')]),
  ('contact.html','Contact & Delivery Requests | Wilford Propane Gas','Call (904) 264-2311 or send a pre-filled delivery or service request by text. 706 Kingsley Ave, Orange Park, FL 32073. Open Monday to Friday 8 AM to 5 PM.',contact,[LD0,crumbs_ld('Contact','contact.html')]),
@@ -349,14 +406,19 @@ p404=p404.replace('<meta name="robots" content="index,follow">','<meta name="rob
 - Delivery: will-call or keep-full (automatically scheduled, monitored routes); commercial customers on scheduled routes. Rent or own your tank, buried or above ground; rented tanks get upkeep, repairs and replacement for the life of service.
 - Service department: qualified technicians, can service any gas appliance, never subs out work.
 - Fill station: portable cylinders, RVs and commercial vehicles filled by weight on site; cylinder recertification (required 12 years after manufacture), valve replacement and repairs; custom hose assemblies.
-- Products: Rinnai tankless water heaters ("{RINNAI_CLAIM}"); standard propane water heaters; stoves; clothes dryers; back-up generators; fireplaces and inserts (White Mountain Hearth, Breckenridge; vent-free or direct-vent); grills (Big Green Egg — "{BGE_CLAIM}" — Traeger, Broilmaster, Blaze); outdoor kitchens (with Creative Design Space); fire pits and chimineas; pool and spa heaters.
+- Products (from wilfordpropane.net/products.html), in the showroom and available for quick ordering:
+  - Appliances: Rinnai tankless water heaters ("{RINNAI_CLAIM}"; Rinnai certified technicians; unlimited hot water, up to 40% less energy, no standing pilot light, interior or exterior models); standard 50-gallon propane water heaters; propane stoves; propane clothes dryers; back-up power generators (250-gal tank ≈ 5 days on a 7 kW standby generator, 500-gal underground ≈ 11 days).
+  - Fireplaces: direct-vent gas fireplace inserts; White Mountain Hearth fireplaces, stoves (ceramic fiber gas log sets) and propane log sets; Breckenridge propane fireplaces; fire glass burners. Display models in Orange Park.
+  - Grills: Big Green Egg ("{BGE_CLAIM}"; smoker, grill and oven); Traeger wood pellet grills from the Lil Tex to built-in models, plus Traeger Commercial Grills; Broilmaster; Blaze.
+  - Outdoors: outdoor kitchens with Creative Design Space; gas chiminea (grape-leaf cast aluminum, cast iron burner, gas logs, safety screen, removable lid, Piezo igniter, 27,000–32,000 BTU/LP); pool and spa heaters; custom hose assemblies and a full line of accessories.
+- Portable propane: tanks guaranteed full, filled by weight on site while you wait; useful for camping, portable grills, generators, lanterns and heaters.
 - Switching: customers can switch at any time; Wilford will contact the current company and cancel existing service.
 - Recognition: 2019 Best of Clay (Clay Today).
 - Accessibility: wheelchair-accessible entrance and parking lot.
 - Facebook: {FB}
 
 ## Pages
-- [Home]({BASE}) · [Propane service]({BASE}propane.html) · [Showroom & fill station]({BASE}showroom.html) · [Our family & reviews]({BASE}about.html) · [FAQ]({BASE}faq.html) · [Contact & requests]({BASE}contact.html)
+- [Home]({BASE}) · [Services]({BASE}propane.html) · [Products]({BASE}products.html) · [Showroom & fill station]({BASE}showroom.html) · [Our family & reviews]({BASE}about.html) · [FAQ]({BASE}faq.html) · [Contact & requests]({BASE}contact.html)
 ''')
 (OUT/'.nojekyll').write_text('')
 (OUT/'README.md').write_text(f'# Wilford Propane Gas — website design preview (RGWebD)\n\nNot the official site ({SITE_OLD}). Static site generated by `_generator/build.py`. Live: {BASE}\n')

@@ -11,11 +11,16 @@
 - Delivery: will-call or keep-full (automatically scheduled, monitored routes); commercial customers on scheduled routes. Rent or own your tank, buried or above ground; rented tanks get upkeep, repairs and replacement for the life of service.
 - Service department: qualified technicians, can service any gas appliance, never subs out work.
 - Fill station: portable cylinders, RVs and commercial vehicles filled by weight on site; cylinder recertification (required 12 years after manufacture), valve replacement and repairs; custom hose assemblies.
-- Products: Rinnai tankless water heaters ("A Rinnai Tankless Water Heater Authorized Dealer"); standard propane water heaters; stoves; clothes dryers; back-up generators; fireplaces and inserts (White Mountain Hearth, Breckenridge; vent-free or direct-vent); grills (Big Green Egg — "A Big Green Egg Authorized Dealer" — Traeger, Broilmaster, Blaze); outdoor kitchens (with Creative Design Space); fire pits and chimineas; pool and spa heaters.
+- Products (from wilfordpropane.net/products.html), in the showroom and available for quick ordering:
+  - Appliances: Rinnai tankless water heaters ("A Rinnai Tankless Water Heater Authorized Dealer"; Rinnai certified technicians; unlimited hot water, up to 40% less energy, no standing pilot light, interior or exterior models); standard 50-gallon propane water heaters; propane stoves; propane clothes dryers; back-up power generators (250-gal tank ≈ 5 days on a 7 kW standby generator, 500-gal underground ≈ 11 days).
+  - Fireplaces: direct-vent gas fireplace inserts; White Mountain Hearth fireplaces, stoves (ceramic fiber gas log sets) and propane log sets; Breckenridge propane fireplaces; fire glass burners. Display models in Orange Park.
+  - Grills: Big Green Egg ("A Big Green Egg Authorized Dealer"; smoker, grill and oven); Traeger wood pellet grills from the Lil Tex to built-in models, plus Traeger Commercial Grills; Broilmaster; Blaze.
+  - Outdoors: outdoor kitchens with Creative Design Space; gas chiminea (grape-leaf cast aluminum, cast iron burner, gas logs, safety screen, removable lid, Piezo igniter, 27,000–32,000 BTU/LP); pool and spa heaters; custom hose assemblies and a full line of accessories.
+- Portable propane: tanks guaranteed full, filled by weight on site while you wait; useful for camping, portable grills, generators, lanterns and heaters.
 - Switching: customers can switch at any time; Wilford will contact the current company and cancel existing service.
 - Recognition: 2019 Best of Clay (Clay Today).
 - Accessibility: wheelchair-accessible entrance and parking lot.
 - Facebook: https://www.facebook.com/WilfordPropaneGas
 
 ## Pages
-- [Home](https://rgwebd.github.io/wilfordpropane-demo/) · [Propane service](https://rgwebd.github.io/wilfordpropane-demo/propane.html) · [Showroom & fill station](https://rgwebd.github.io/wilfordpropane-demo/showroom.html) · [Our family & reviews](https://rgwebd.github.io/wilfordpropane-demo/about.html) · [FAQ](https://rgwebd.github.io/wilfordpropane-demo/faq.html) · [Contact & requests](https://rgwebd.github.io/wilfordpropane-demo/contact.html)
+- [Home](https://rgwebd.github.io/wilfordpropane-demo/) · [Services](https://rgwebd.github.io/wilfordpropane-demo/propane.html) · [Products](https://rgwebd.github.io/wilfordpropane-demo/products.html) · [Showroom & fill station](https://rgwebd.github.io/wilfordpropane-demo/showroom.html) · [Our family & reviews](https://rgwebd.github.io/wilfordpropane-demo/about.html) · [FAQ](https://rgwebd.github.io/wilfordpropane-demo/faq.html) · [Contact & requests](https://rgwebd.github.io/wilfordpropane-demo/contact.html)
