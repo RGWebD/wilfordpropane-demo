@@ -1,0 +1,21 @@
+# Wilford Propane Gas
+
+> Wilford Propane Gas is a family-owned propane retailer in Orange Park, Florida, founded in 1957 by Ray Wilford, carried on by his son Douglas Wilford and now run with the third generation of the family. Residential and commercial propane delivery, 24-hour emergency on-call service for customers, an in-house service department, a showroom with live-burn fireplace displays, and a full-service cylinder filling and repair station. This is a design preview by RGWebD, not the company's official website (http://wilfordpropane.net).
+
+## Key facts
+- Address: 706 Kingsley Ave, Orange Park, FL 32073
+- Phone: (904) 264-2311 (no public email listed)
+- Hours (Eastern): Monday–Friday 8 AM–5 PM; closed Saturday and Sunday. 24-hour emergency on-call service for all customers, commercial and residential.
+- Service areas (from their site title): Orange Park, Jacksonville, Green Cove Springs, Ponte Vedra Beach, North Florida
+- Tagline: "Your Local, Family-Owned, Full-Service Propane Provider"
+- Delivery: will-call or keep-full (automatically scheduled, monitored routes); commercial customers on scheduled routes. Rent or own your tank, buried or above ground; rented tanks get upkeep, repairs and replacement for the life of service.
+- Service department: qualified technicians, can service any gas appliance, never subs out work.
+- Fill station: portable cylinders, RVs and commercial vehicles filled by weight on site; cylinder recertification (required 12 years after manufacture), valve replacement and repairs; custom hose assemblies.
+- Products: Rinnai tankless water heaters ("A Rinnai Tankless Water Heater Authorized Dealer"); standard propane water heaters; stoves; clothes dryers; back-up generators; fireplaces and inserts (White Mountain Hearth, Breckenridge; vent-free or direct-vent); grills (Big Green Egg — "A Big Green Egg Authorized Dealer" — Traeger, Broilmaster, Blaze); outdoor kitchens (with Creative Design Space); fire pits and chimineas; pool and spa heaters.
+- Switching: customers can switch at any time; Wilford will contact the current company and cancel existing service.
+- Recognition: 2019 Best of Clay (Clay Today).
+- Accessibility: wheelchair-accessible entrance and parking lot.
+- Facebook: https://www.facebook.com/WilfordPropaneGas
+
+## Pages
+- [Home](https://rgwebd.github.io/wilfordpropane-demo/) · [Propane service](https://rgwebd.github.io/wilfordpropane-demo/propane.html) · [Showroom & fill station](https://rgwebd.github.io/wilfordpropane-demo/showroom.html) · [Our family & reviews](https://rgwebd.github.io/wilfordpropane-demo/about.html) · [FAQ](https://rgwebd.github.io/wilfordpropane-demo/faq.html) · [Contact & requests](https://rgwebd.github.io/wilfordpropane-demo/contact.html)
