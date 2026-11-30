@@ -446,3 +446,7 @@ html:not(.js) .split-h .w>span{transform:none}
 .emerg .clock .hand{transform-origin:50px 50px}
 .rv .gsrc{font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#1D5FE0}
 .tongue{width:5.8cqw;height:13.5cqw;margin:-6.75cqw 0 0 -2.9cqw}
+.veil .pv img{margin-top:-120px}
+.veil .pf{bottom:6%;width:40px;height:84px;margin-left:-20px}
+.veil .spark{top:auto;bottom:6%}
+.veil .vt{bottom:-34px}
