@@ -11,7 +11,7 @@ if not BASEURL:
     socketserver.TCPServer.allow_reuse_address=True
     srv=socketserver.ThreadingTCPServer(('127.0.0.1',8982),functools.partial(Q,directory='/workspace/wilfordpropane/site')); threading.Thread(target=srv.serve_forever,daemon=True).start()
     BASEURL='http://127.0.0.1:8982/'
-PAGES=['index','propane','showroom','about','faq','contact','404']
+PAGES=['index','propane','products','showroom','about','faq','contact','404']
 fails=[]
 def F(m): fails.append(m); print('FAIL',m)
 IGN=('google','maps','gstatic','permissions policy')
@@ -45,7 +45,7 @@ async def main():
                       const st=[...document.querySelectorAll('[data-status] span')].map(s=>s.textContent);
                       const txt=document.body.innerText;
                       const brace=/\\{[A-Z_]+\\}/.test(txt);
-                      const banned=['$12','3.8','Saturday 8','Sat 8','aggregateRating','1956','D&D','U-Haul','AA Propane','★'].filter(k=>(txt+ld.join(' ')).includes(k));
+                      const banned=['$12','3.8','Saturday 8','Sat 8','aggregateRating','15,000','100,000','Kiplinger, a trusted','1956','D&D','U-Haul','AA Propane','★'].filter(k=>(txt+ld.join(' ')).includes(k));
                       const tongues=[...document.querySelectorAll('.stage')].map(s=>{const r=s.getBoundingClientRect();const t=[...s.querySelectorAll('.tongue')].map(x=>x.getBoundingClientRect());return t.length?Math.max(...t.map(q=>Math.max(r.left-q.left,q.right-r.right,r.top-q.top,q.bottom-r.bottom))):0});
                       return {W,sw,broken,hidden,words,counters,ld,imgs,titles,h1,ring,st:st[0],brace,banned,tongues}}''')
                     tag=f'{n}@{w}/{rm}'

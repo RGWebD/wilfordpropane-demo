@@ -491,3 +491,4 @@ html:not(.js) .split-h .w>span{transform:none}
 .board .bb-logo img{width:100%;height:auto;max-height:200px;object-fit:contain}
 .bb-brands{grid-column:1/-1;list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--pline);display:flex;flex-wrap:wrap;gap:6px}
 .bb-brands li{font:700 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--navy);padding:7px 10px;border-radius:99px;background:var(--paper)}
+html:has(.cats){scroll-padding-top:150px}
